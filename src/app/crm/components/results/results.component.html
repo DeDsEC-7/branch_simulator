@@ -1,0 +1,8 @@
+<div class=" p-4 flex flex-col">
+  <h2 class="text-md tracking-wider font-semibold text-primary-300 ">Search Results</h2>
+  <div class="border border-primary-100/50 rounded-lg min-h-105 grid grid-cols-2 sm:grid-cols-4 gap-4 p-4" >
+    @for (result of demoData; track $index) {
+      <crm-result-card [cif]="result" />
+    }
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div
+  class=" text-primary-600 w-64 hidden md:block min-h-screen  border-r border-primary-100/30 space-y-4 fixed md:relative transform md:translate-x-0 transition-transform duration-300"
+  [class.-translate-x-full]="!isOpen"
+>
+  <div class="h-16 border-primary-100/30 border-b justify-center items-center flex">
+    <img src="/logo.webp" alt="Bunna Bank" class="h-10" />
+    
+  </div>
+  <nav class="space-y-3 px-4">
+    @for (navLink of navLinks; track $index) {
+        <a href={{navLink.route}} class="block px-2 py-2 rounded-lg transition-all duration-300 bg-gray-100/80 font-semibold hover:bg-primary-500 hover:text-white ">
+            <fa-icon [icon]="navLink.icon"></fa-icon>
+            <span class="ml-2">{{ navLink.label }}</span>
+        </a>
+    }
+    </nav>
+</div>

@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500&display=swap');
+@theme {
+    --font-display: "Barlow", "sans-serif";
+  --color-primary-900: #3B1610;  /* very dark brown */
+  --color-primary-800: #4B1F19;
+  --color-primary-700: #5B2B23;  /* close to logo dark maroon */
+  --color-primary-600: #70372E;
+  --color-primary-500: #7B342F;  /* original brown */
+  --color-primary-400: #8D4239;
+  --color-primary-300: #A0574A;
+  --color-primary-200: #BA6A5C;
+  --color-primary-100: #D38B7B;
+
+  /* Accent Gold */
+  --color-accent-600: #D4AF37;
+  --color-accent-500: #E0BE58;
+  --color-accent-400: #E9CE78;
+  --color-accent-300: #F3DE99;
+
+  /* Feedback */
+  --color-success: #28A745;
+  --color-warning: #FFC107;
+  --color-error: #DC3545;
+
+  /* Text and Background */
+  --color-typo-primary: #2B2B2B;
+  --color-typo-secondary: #555555;
+  --color-back-primary: #FFFFFF;
+  --color-back-secondary: #F9F9F9;
+}
+.linesBG {
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(122, 88, 58, 0.03),
+      rgba(122, 88, 58, 0.03) 0.5px,
+      transparent 1px,
+      transparent 6px
+    )
+}
