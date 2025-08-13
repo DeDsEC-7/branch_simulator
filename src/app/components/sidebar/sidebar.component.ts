@@ -2,10 +2,10 @@
 import { Component,Input } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faIdCard, faFileInvoice, faExchangeAlt, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
-
+import { RouterLink,RouterLinkActive } from '@angular/router';
 @Component({
   selector: 'app-sidebar',
-  imports: [ FontAwesomeModule],
+  imports: [ FontAwesomeModule,RouterLink,RouterLinkActive],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })

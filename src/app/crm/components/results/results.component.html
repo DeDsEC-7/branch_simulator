@@ -1,8 +1,36 @@
 <div class=" p-4 flex flex-col">
-  <h2 class="text-md tracking-wider font-semibold text-primary-300 ">Search Results</h2>
-  <div class="border border-primary-100/50 rounded-lg min-h-105 grid grid-cols-2 sm:grid-cols-4 gap-4 p-4" >
-    @for (result of demoData; track $index) {
-      <crm-result-card [cif]="result" />
+  <h2 class="text-md font-semibold text-primary-300 mb-4">Search Results</h2>
+   @if (demoData.length !> 0) {
+
+    <div class="border border-primary-100/50 rounded-lg max-h-108 grid overflow-auto grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4" >
+      
+      @for (result of demoData; track $index) {
+          <crm-result-card [cif]="result" />
+      }
+
+      <!-- @for (lo of loop; track $index) {
+        <crm-card-placeholder></crm-card-placeholder>
+      } -->
+      </div>
+
+        
+
+      <!-- <div class="flex  h-108 p-4 font-semibold flex-col items-center justify-center w-full">
+        <fa-icon [icon]="faFolderOpen" class="text-primary-200 text-5xl"></fa-icon>
+        <p class="text-primary-600">No customer information found!</p>
+         <p class="text-primary-600 text-xs">Please search using phone or CIF ID</p>
+      </div> -->
     }
-  </div>
+    @else {
+      <div class="border border-primary-100/50 rounded-lg max-h-108 grid overflow-auto grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4" >
+      <!-- @for (lo of loop; track $index) {
+        <crm-card-placeholder></crm-card-placeholder>
+      } -->
+      @for (result of demoData; track $index) {
+          <crm-result-card [cif]="result" />
+      }
+      </div>
+    }
+   
+  
 </div>

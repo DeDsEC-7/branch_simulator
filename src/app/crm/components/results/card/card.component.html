@@ -1,11 +1,23 @@
-<div class="bg-gray-50 rounded-md shadow-md hover:shadow-lg transition-shadow duration-300 p-4 gap-2 flex flex-col">
-  <h3 class="text-md font-semibold text-primary-500 ">{{cif.name}}</h3>
-    <div class="text-sm">
-        <p class="text-gray-600 ">Phone: {{cif.phone}}</p>
-    <p class="text-gray-600">This is a sample result card.</p>
+<div class="bg-gray-50 rounded-md border border-primary-100/30 shadow-md hover:shadow-lg transition-shadow duration-300 p-4 gap-2 flex flex-col">
+  <span class="flex items-center justify-between font-semibold">
+    <h3 class="text-md text-primary-500 ">{{cif.name}}</h3>
+    @if (cif.status === "verified") {
+    <span class="text-white bg-primary-400 rounded-full text-[10px] px-2 py-0.5">VERIFIED</span>
+    }@else if (cif.status === "saved") {
+    <span class="text-primary-600 bg-gray-200 rounded-full text-[10px] px-2 py-0.5">SAVED</span>
+    }@else {
+   <span class="text-white bg-red-500 rounded-full text-[10px] px-2 py-0.5">REJECTED</span>
+    }
+
+  </span>
+    <div class="text-sm gap-0.5 flex flex-col">
+       <p class="text-gray-500 ">CIF ID: {{cif.id}}</p>
+        <p class="text-gray-500 ">Phone: {{cif.phone}}</p>
     </div>
-  <span class="self-end pr-1">
-      <fa-icon [icon]="faEye" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
-    
+  <span class="self-end pr-1 flex gap-5 text-sm">
+      <fa-icon [routerLink]="CIFID" [icon]="faEye" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
+      <fa-icon [routerLink]="UpdateCIF"  [icon]="faEdit" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
+      <fa-icon  [icon]="faTrash" class="text-primary-600 hover:cursor-pointer hover:text-red-500 transition-all duration-300" ></fa-icon>
+
   </span>
 </div>

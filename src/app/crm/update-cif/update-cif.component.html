@@ -1,0 +1,167 @@
+
+<div class="p-4 flex flex-col gap-6">
+
+  <h2 class="text-lg font-semibold text-primary-500">Update CIF - {{cifId}}</h2>
+
+  <!-- Tabs -->
+ <div class="relative flex border-b border-primary-100/30">
+  <!-- Animated indicator -->
+  <span
+    class="absolute bottom-0 h-0.5 bg-primary-400 transition-all duration-300"
+    [style.width.%]="activeTab === 'demography' ? 50 : 50"
+    [style.left.%]="activeTab === 'demography' ? 0 : 50">
+  </span>
+
+  <!-- Tabs -->
+  <button
+    class="px-4 py-2 font-semibold text-primary-500 w-1/2 text-center"
+    (click)="activeTab = 'demography'">
+    Demography
+  </button>
+  <button
+    class="px-4 py-2 font-semibold text-primary-500 w-1/2 text-center"
+    (click)="activeTab = 'financial'">
+    Financial / Other Details
+  </button>
+</div>
+
+
+
+     @if (activeTab === 'demography') {
+  <div class="pt-4 transition-all duration-300">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 col-span-2">
+        <div>
+        <label class=" text-sm text-gray-500">First Name *</label>
+        <input type="text" [(ngModel)]="cif.firstName"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class=" text-sm text-gray-500">Middle Name *</label>
+        <input type="text" [(ngModel)]="cif.middleName"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class=" text-sm text-gray-500">Last Name *</label>
+        <input type="text" [(ngModel)]="cif.lastName"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Gender *</label>
+        <select [(ngModel)]="cif.gender"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+          <option class="text-primary-500" value="" disabled>Select gender</option>
+          <option class="text-primary-500">Male</option>
+          <option class="text-primary-500">Female</option>
+          <option class="text-primary-500">Other</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Date of Birth *</label>
+        <input type="date" [(ngModel)]="cif.dob"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Nationality</label>
+        <input type="text" [(ngModel)]="cif.nationality"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Marital Status</label>
+        <select [(ngModel)]="cif.maritalStatus"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+          <option class="text-primary-500" value="" disabled>Select</option>
+          <option class="text-primary-500">Single</option>
+          <option class="text-primary-500">Married</option>
+          <option class="text-primary-500">Divorced</option>
+          <option class="text-primary-500">Widowed</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Occupation</label>
+        <input type="text" [(ngModel)]="cif.occupation"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">ID / Passport Number</label>
+        <input type="text" [(ngModel)]="cif.idNumber"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Phone *</label>
+        <input type="text" [(ngModel)]="cif.phone"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Email *</label>
+        <input type="email" [(ngModel)]="cif.email"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+    </div>
+  </div>
+
+     }
+
+  <!-- Financial / Other Details Tab -->
+   @if (activeTab === 'financial') {
+  <div class="pt-4 transition-all duration-300">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm text-gray-500">Account Type</label>
+        <select [(ngModel)]="cif.accountType"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+          <option class="text-primary-500" value="" disabled>Select</option>
+          <option class="text-primary-500">Savings</option>
+          <option class="text-primary-500">Current</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">KYC Level</label>
+        <select [(ngModel)]="cif.kycLevel"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+          <option class="text-primary-500" value="" disabled>Select</option>
+          <option class="text-primary-500">Low</option>
+          <option class="text-primary-500">Medium</option>
+          <option class="text-primary-500">High</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Risk Category</label>
+        <select [(ngModel)]="cif.riskCategory"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+          <option class="text-primary-500" value="" disabled>Select</option>
+          <option class="text-primary-500">Low</option>
+          <option class="text-primary-500">Medium</option>
+          <option class="text-primary-500">High</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm text-gray-500">Customer Since</label>
+        <input type="date" [(ngModel)]="cif.customerSince"
+          class="h-9 px-4 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 ">
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm text-gray-500">Remarks / Notes</label>
+        <textarea [(ngModel)]="cif.remarks" rows="2"
+          class="px-4 py-2 w-full border rounded-md  border-primary-200/50 focus:outline-0 focus:outline-primary-400  transition-all duration-300 "></textarea>
+      </div>
+    </div>
+  </div>
+
+   }
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3 pt-4">
+    <button type="button"
+      class="px-4 py-2 rounded-md border hover:cursor-pointer border-gray-300 text-gray-600 hover:bg-gray-100 transition-all duration-200"
+      (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" (click)="updateCIF()"
+      class="px-4 py-2 rounded-md bg-primary-500 hover:cursor-pointer text-white hover:bg-primary-400 transition-all duration-200">
+      Update CIF
+    </button>
+  </div>
+
+</div>

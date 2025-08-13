@@ -8,7 +8,10 @@
   </div>
   <nav class="space-y-3 px-4">
     @for (navLink of navLinks; track $index) {
-        <a href={{navLink.route}} class="block px-2 py-2 rounded-lg transition-all duration-300 bg-gray-100/80 font-semibold hover:bg-primary-500 hover:text-white ">
+      
+        <a [routerLink]="navLink.route"
+         routerLinkActive="bg-primary-400 text-white"
+        class="block px-2 py-2 rounded-lg transition-all duration-300 bg-gray-100/80 font-semibold hover:bg-primary-400 hover:text-white ">
             <fa-icon [icon]="navLink.icon"></fa-icon>
             <span class="ml-2">{{ navLink.label }}</span>
         </a>
