@@ -1,5 +1,16 @@
 import { configureStore } from "@reduxjs/toolkit";
-
-export default configureStore({
-  reducer: {},
+import crmReducer from "./crmSlice";
+import accountReducer from "./accountSlice"
+const store = configureStore({
+  reducer: {
+    crm: crmReducer,
+    account:accountReducer
+  },
 });
+
+// Infer the `RootState` and `AppDispatch` types from the store itself
+export type RootState = ReturnType<typeof store.getState>;
+// Inferred type: {counter: CounterState}
+export type AppDispatch = typeof store.dispatch;
+
+export default store;

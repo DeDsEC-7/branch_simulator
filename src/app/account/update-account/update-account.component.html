@@ -1,0 +1,128 @@
+<form [formGroup]="account" class="p-4 flex flex-col gap-6" (ngSubmit)="updateAccount()">
+
+  <h2 class="text-lg font-semibold text-primary-500">Update Account - {{accountNumber}}</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+    <!-- CIF ID -->
+    <div>
+      <label class="block text-sm text-gray-500">CIF ID *</label>
+      <input type="number" formControlName="cifId" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+      @if (account.get('cifId')?.touched && account.get('cifId')?.invalid) {
+        @if (account.get('cifId')?.errors?.['required']) {
+          <div class="text-red-500 text-xs mt-1">CIF ID is required.</div>
+        }
+        @if (account.get('cifId')?.errors?.['pattern']) {
+          <div class="text-red-500 text-xs mt-1">CIF ID must be numeric.</div>
+        }
+      }
+    </div>
+
+    <!-- Account Type -->
+    <div>
+      <label class="block text-sm text-gray-500">Account Type *</label>
+      <select formControlName="accountType" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+        <option value="" disabled>Select</option>
+        <option>Savings</option>
+        <option>Current</option>
+      </select>
+      @if (account.get('accountType')?.touched && account.get('accountType')?.invalid) {
+        <div class="text-red-500 text-xs mt-1">Account type is required.</div>
+      }
+    </div>
+
+    <!-- Currency -->
+    <div>
+      <label class="block text-sm text-gray-500">Currency *</label>
+      <select formControlName="currency" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+        <option value="" disabled>Select</option>
+        <option>ETB</option>
+        <option>USD</option>
+        <option>EUR</option>
+        <option>GBP</option>
+      </select>
+      @if (account.get('currency')?.touched && account.get('currency')?.invalid) {
+        <div class="text-red-500 text-xs mt-1">Currency is required.</div>
+      }
+    </div>
+
+    <!-- KYC Level -->
+    <div>
+      <label class="block text-sm text-gray-500">KYC Level *</label>
+      <select formControlName="kycLevel" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+        <option value="" disabled>Select</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+      @if (account.get('kycLevel')?.touched && account.get('kycLevel')?.invalid) {
+        <div class="text-red-500 text-xs mt-1">KYC level is required.</div>
+      }
+    </div>
+
+    <!-- Risk Category -->
+    <div>
+      <label class="block text-sm text-gray-500">Risk Category *</label>
+      <select formControlName="riskCategory" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+        <option value="" disabled>Select</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+      @if (account.get('riskCategory')?.touched && account.get('riskCategory')?.invalid) {
+        <div class="text-red-500 text-xs mt-1">Risk category is required.</div>
+      }
+    </div>
+
+    <!-- Balance -->
+    <div>
+      <label class="block text-sm text-gray-500">Initial Balance *</label>
+      <input type="number" formControlName="balance" class="h-9 px-4 w-full border  rounded-md border-primary-200/50">
+      @if (account.get('balance')?.touched && account.get('balance')?.invalid) {
+        @if (account.get('balance')?.errors?.['required']) {
+          <div class="text-red-500 text-xs mt-1">Balance is required.</div>
+        }
+        @if (account.get('balance')?.errors?.['min']) {
+          <div class="text-red-500 text-xs mt-1">Balance must be greater than 100.</div>
+        }
+      }
+    </div>
+
+    <!-- Status -->
+    <div>
+      <label class="block text-sm text-gray-500">Status *</label>
+      <select formControlName="status" class="h-9 px-4 w-full border disabled:border-gray-300 rounded-md border-primary-200/50">
+        <option value="" disabled>Select</option>
+        <option>Active</option>
+        <option>Dormant</option>
+        <option>Closed</option>
+        <option>Blocked</option>
+      </select>
+     
+    </div>
+
+    <!-- Customer Since -->
+    <div>
+      <label class="block text-sm text-gray-500">Customer Since</label>
+      <input type="date" formControlName="customerSince" class="h-9 px-4 w-full border rounded-md disabled:border-gray-300 border-primary-200/50">
+    </div>
+
+    <!-- Remarks -->
+    <div class="md:col-span-2">
+      <label class="block text-sm text-gray-500">Remarks / Notes</label>
+      <textarea formControlName="remarks" rows="2" class="px-4 py-2 w-full border rounded-md border-primary-200/50"></textarea>
+        @if (account.get('remarks')?.touched && account.get('remarks')?.invalid) {
+          <div class="text-red-500 text-xs mt-1">Update remark is required</div>
+        }
+    </div>
+
+  </div>
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3 pt-4">
+    <button type="button" class="px-4 py-2 rounded-md border border-gray-300 text-gray-600 hover:bg-gray-100" (click)="cancel()">Cancel</button>
+    <button type="submit" class="px-4 py-2 rounded-md bg-primary-500 text-white hover:bg-primary-400">Open Account</button>
+  </div>
+
+</form>

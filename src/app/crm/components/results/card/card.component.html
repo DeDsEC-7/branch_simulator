@@ -1,6 +1,6 @@
 <div class="bg-gray-50 rounded-md border border-primary-100/30 shadow-md hover:shadow-lg transition-shadow duration-300 p-4 gap-2 flex flex-col">
   <span class="flex items-center justify-between font-semibold">
-    <h3 class="text-md text-primary-500 ">{{cif.name}}</h3>
+    <h3 class="text-md text-primary-500 ">{{cif.firstName + " " + cif.middleName + " " + cif.lastName }}</h3>
     @if (cif.status === "verified") {
     <span class="text-white bg-primary-400 rounded-full text-[10px] px-2 py-0.5">VERIFIED</span>
     }@else if (cif.status === "saved") {

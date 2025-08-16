@@ -1,0 +1,21 @@
+<div class=" p-4 ">
+  <h2 class="text-lg font-semibold text-primary-600 mb-4">Search Account Transaction</h2>
+  <div class="flex gap-3 justify-between">
+      <input (keyup.enter)="search(searchInput.value)" #searchInput type="text" id="searchQuery" class=" h-11 px-4 block w-full border text-primary-300 focus:border-primary-400 border-primary-200/50 rounded-md shadow-sm transition-all duration-300 focus:outline-primary-400 focus:outline-0 " placeholder="Enter account number">
+      <div  (click)="search(searchInput.value)" class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
+         <fa-icon [icon]="faSearch"   class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
+      </div>
+      <div class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
+         <fa-icon [icon]="faFilter" class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
+      </div>
+      <div [routerLink]="transfer" class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
+         <fa-icon [icon]="faArrowRightArrowLeft" class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
+      </div>
+      <div [routerLink]="withdraw" class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
+         <fa-icon [icon]="faCircleUp" class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
+      </div>
+      <div [routerLink]="deposit" class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
+         <fa-icon [icon]="faCircleDown" class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
+      </div>
+  </div>
+</div>

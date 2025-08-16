@@ -1,6 +1,4 @@
-@import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500&display=swap');
-@theme {
+  @theme {
     --font-display: "Barlow", "sans-serif";
   --color-primary-900: #3B1610;  /* very dark brown */
   --color-primary-800: #4B1F19;
@@ -29,6 +27,9 @@
   --color-back-primary: #FFFFFF;
   --color-back-secondary: #F9F9F9;
 }
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500&display=swap');
+
 .linesBG {
     background-image: repeating-linear-gradient(
       45deg,
@@ -66,4 +67,12 @@
   100% {
     background-position: 200% 0;
   }
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

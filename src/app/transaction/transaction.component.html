@@ -1,2 +1,6 @@
-<p>transaction works!</p>
-<router-outlet></router-outlet>
+<app-breadcrumb/>
+@if (showHomeOnly) {
+    <transaction-search/>
+    <transaction-results/>
+}
+<router-outlet/>

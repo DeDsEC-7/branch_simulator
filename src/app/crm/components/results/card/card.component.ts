@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faEye,faEdit,faTrash} from '@fortawesome/free-solid-svg-icons';
 import { RouterLink } from '@angular/router';
+import { CRMRecord } from '../../../dtos/crm.dtos';
 @Component({
   selector: 'crm-result-card',
   imports: [FontAwesomeModule,RouterLink],
@@ -9,7 +10,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './card.component.css'
 })
 export class CardComponent {
-  @Input() cif: any; 
+  @Input() cif: CRMRecord|any; 
 
   UpdateCIF!: string; 
   CIFID!: string;
