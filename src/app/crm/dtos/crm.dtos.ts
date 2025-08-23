@@ -3,25 +3,30 @@ export interface CRMRecord {
   firstName: string;
   middleName: string;
   lastName: string;
-  gender: 'Male' | 'Female' | 'Other';
+  gender: 'MALE' | 'FEMALE';
   dob: string; 
   nationality: string;
-  maritalStatus: 'Single' | 'Married' | 'Divorced' | 'Widowed';
+  maritalStatus: 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
   occupation: string;
   idNumber: string; // 13 digits
   phone: string;    // +251XXXXXXXXX format
   email: string;
-  accountType: 'Savings' | 'Current';
-  kycLevel: 'Low' | 'Medium' | 'High';
-  riskCategory: 'Low' | 'Medium' | 'High';
+  kycLevel: 'LOW' | 'MEDIUM' | 'HIGH';
+  riskCategory: 'LOW' | 'MEDIUM' | 'HIGH';
   customerSince: string; 
   remarks: string;
-  status:string;
+  status:'ACTIVE'| 'INACTIVE'| 'CLOSED'| 'REJECTED';
 }
 export interface CRMLiteRecord {
   id: number;
-  name: string;
-  email: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
   phone: string;
   status: string;
+}
+export interface CRMCheckRecord {
+  firstName: string;
+  middleName: string;
+  lastName: string;
 }

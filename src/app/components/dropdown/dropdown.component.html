@@ -1,1 +1,30 @@
-<p>dropdown works!</p>
+<div class="relative inline-block text-left dropdown-wrapper">
+  <ng-content select="[dropdown-trigger]"></ng-content>
+
+  @if (isOpen) {
+    <div
+      class="absolute mt-1 right-0 w-40 border border-primary-100/50 rounded-lg bg-white shadow-lg z-50">
+      <ul class="py-1 w-full flex flex-col items-center justify-center px-1 gap-1">
+
+        @for (item of items; track $index) {
+          <li 
+            (click)="selectItem(item)" 
+            class="px-2 py-2 mx-2 w-full text-center rounded-md text-sm transition-all duration-300 font-semibold cursor-pointer flex items-center gap-2"
+            [ngClass]="{
+              'bg-primary-500 text-white': item.value === selectedItem,
+              'bg-gray-50 text-primary-600 hover:bg-primary-400 hover:text-white': item.value !== selectedItem
+            }"
+          >
+            @if (item.icon) {
+              <span [class]="item.icon"></span> 
+            }
+
+            {{ item.label }}
+
+         
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

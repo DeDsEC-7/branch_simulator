@@ -1,12 +1,15 @@
 <div class="bg-gray-50 rounded-md border border-primary-100/30 shadow-md hover:shadow-lg transition-shadow duration-300 p-4 gap-2 flex flex-col">
   <span class="flex items-center justify-between font-semibold">
     <h3 class="text-md text-primary-500 ">{{cif.firstName + " " + cif.middleName + " " + cif.lastName }}</h3>
-    @if (cif.status === "verified") {
-    <span class="text-white bg-primary-400 rounded-full text-[10px] px-2 py-0.5">VERIFIED</span>
-    }@else if (cif.status === "saved") {
+    @if (cif.status === "ACTIVE") {
+    <span class="text-white bg-primary-400 rounded-full text-[10px] px-2 py-0.5">ACTIVE</span>
+    }@else if (cif.status === "INACTIVE") {
     <span class="text-primary-600 bg-gray-200 rounded-full text-[10px] px-2 py-0.5">SAVED</span>
-    }@else {
-   <span class="text-white bg-red-500 rounded-full text-[10px] px-2 py-0.5">REJECTED</span>
+    }@else if (cif.status === "CLOSED") {
+    <span class="text-red-600 border border-red-600 rounded-full text-[10px] px-2 py-0.5">CLOSED</span>
+    }
+    @else {
+      <span class="text-white bg-red-500  rounded-full text-[10px] px-2 py-0.5">REJECTED</span>
     }
 
   </span>
@@ -17,7 +20,17 @@
   <span class="self-end pr-1 flex gap-5 text-sm">
       <fa-icon [routerLink]="CIFID" [icon]="faEye" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
       <fa-icon [routerLink]="UpdateCIF"  [icon]="faEdit" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
-      <fa-icon  [icon]="faTrash" class="text-primary-600 hover:cursor-pointer hover:text-red-500 transition-all duration-300" ></fa-icon>
-
+       @if (cif.status !== "rejected") {
+        <fa-icon  (click)="openDeleteModal()"  [icon]="faTrash" class="text-primary-600 hover:cursor-pointer hover:text-red-500 transition-all duration-300" ></fa-icon>
+      }
+    
   </span>
 </div>
+@if (showDeleteModal) {
+  <app-delete 
+  [title]="'Delete CIF'"
+  [message]="'Are you sure you want to delete CIF:' + cif?.id + '?'"
+  (cancel)="closeDeleteModal()" 
+  (confirm)="confirmDelete()">
+</app-delete>
+}

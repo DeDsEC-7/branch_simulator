@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faEye,faEdit,faTrash} from '@fortawesome/free-solid-svg-icons';
 import { RouterLink } from '@angular/router';
-import { AccountRecord } from '../../../dtos/account.dtos';
+import { AccountLiteRecord } from '../../../dtos/account.dtos';
 @Component({
   selector: 'account-result-card',
   imports: [FontAwesomeModule,RouterLink],
@@ -10,7 +10,7 @@ import { AccountRecord } from '../../../dtos/account.dtos';
   styleUrl: './card.component.css'
 })
 export class CardComponent {
-  @Input() account: AccountRecord|any; 
+  @Input() account: AccountLiteRecord|any; 
 
   UpdateAccount!: string; 
   accId!: string;

@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root' 
 })
 export class ApiService {
-  private BASE_URL = 'https://localhost:8080'; 
+  private BASE_URL = 'http://localhost:8080'; 
 
   constructor(private http: HttpClient) {}
 

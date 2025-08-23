@@ -1,11 +1,11 @@
 <div class="bg-gray-50 rounded-md border border-primary-100/30 shadow-md hover:shadow-lg transition-shadow duration-300 p-4 gap-2 flex flex-col">
   <span class="flex items-center justify-between font-semibold">
-    <h3 class="text-md text-primary-500 ">{{account.accountNumber}}</h3>
-    @if (account.status === "Active") {
+    <h3 class="text-sm md:text-md text-primary-500 ">{{account.accountNumber}}</h3>
+    @if (account.status === "ACTIVE") {
     <span class="text-white bg-primary-400 rounded-full text-[10px] px-2 py-0.5">ACTIVE</span>
-    }@else if (account.status === "Dormant") {
+    }@else if (account.status === "DORMANT") {
     <span class="text-primary-600 bg-gray-200 rounded-full text-[10px] px-2 py-0.5">DORMANT</span>
-    }@else if (account.status === "Closed") {
+    }@else if (account.status === "CLOSED") {
     <span class="text-gray-500  border border-gray-500 rounded-full text-[10px] px-2 py-0.5">CLOSED</span>
     }
     @else {

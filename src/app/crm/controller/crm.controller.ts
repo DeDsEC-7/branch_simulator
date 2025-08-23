@@ -1,35 +1,47 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from '../../api.service';
 import { Observable } from 'rxjs';
-import { CRMLiteRecord, CRMRecord } from '../dtos/crm.dtos';
-import { InjectDispatch } from '@reduxjs/angular-redux';
-import { setCrm } from '../../state/crmSlice';
+import { CRMLiteRecord, CRMRecord,CRMCheckRecord } from '../dtos/crm.dtos';
+import { CURDMessage } from '../../components/dtos/miscellaneous.dto';
 @Injectable({
   providedIn: 'root'
 })
 export class CrmController {
-  private endpoint = 'crm';
+  private endpoint = 'cifs';
 
   constructor(private api: ApiService, ) {}
 
-  getAll(): Observable<CRMRecord[]> {
- 
-    return this.api.get<CRMRecord[]>(this.endpoint);
+  getAll(): Observable<CRMLiteRecord[]> {
+    return this.api.get<CRMLiteRecord[]>(this.endpoint);
   }
   getLite(): Observable<CRMLiteRecord[]> {
     return this.api.get<CRMLiteRecord[]>(this.endpoint);
   }
 
-  getById(id: number): Observable<CRMRecord> {
+  checkCifExists(cifId: number): Observable<CRMCheckRecord | null> {
+    return this.api.get<CRMCheckRecord | null>(`${this.endpoint}/check/${cifId}`);
+  }
+  getById(id: string): Observable<CRMRecord> {
     return this.api.get<CRMRecord>(`${this.endpoint}/${id}`);
   }
 
-  create(data: CRMRecord): Observable<CRMRecord> {
-    return this.api.post<CRMRecord>(this.endpoint, data);
+   searchByKeyword(keyword: string): Observable<CRMLiteRecord[]> {
+      return this.api.get<CRMLiteRecord[]>(`${this.endpoint}/search`, {
+        keyword
+      });
+    }
+     filterByStatus(status: string): Observable<CRMLiteRecord[]> {
+      return this.api.get<CRMLiteRecord[]>(`${this.endpoint}/filter`, {
+        status
+      });
+    }
+
+  create(data: CRMRecord): Observable<CURDMessage> {
+    return this.api.post<CURDMessage>(this.endpoint, data);
   }
 
-  update(id: number, data: Partial<CRMRecord>): Observable<CRMRecord> {
-    return this.api.put<CRMRecord>(`${this.endpoint}/${id}`, data);
+  update(id: number, data: Partial<CRMRecord>): Observable<CURDMessage> {
+    return this.api.put<CURDMessage>(`${this.endpoint}/${id}`, data);
   }
 
   delete(id: number): Observable<void> {

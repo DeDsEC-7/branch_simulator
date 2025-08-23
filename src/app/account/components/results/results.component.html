@@ -1,31 +1,26 @@
-<div class=" p-4 flex flex-col">
+<div class="p-4 flex flex-col">
   <h2 class="text-md font-semibold text-primary-300 mb-4">Search Results</h2>
-   @if (demoData().length > 0) {
 
-    
-      @if (isLoading()) {
-          <div class="border border-primary-100/50 rounded-lg max-h-108 grid overflow-auto grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4" > 
-    
-          @for (lo of loop; track $index) {
-                  <account-card-placeholder></account-card-placeholder>
-          }
-          </div>
-      }@else {
-        <div class="border border-primary-100/50 rounded-lg max-h-108 grid overflow-auto grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4" > 
-       @for (result of demoData(); track $index) {
-          <account-result-card [account]="result" />
-        }
-        </div>
-        
+  @if (isLoading()) {
+    <div class="border border-primary-100/50 rounded-lg max-h-108 grid overflow-auto grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4">
+      @for (lo of loop; track $index) {
+        <account-card-placeholder></account-card-placeholder>
       }
-    }
-    @else {
-     <div class="flex  h-108 p-4 font-semibold flex-col items-center justify-center w-full">
+    </div>
+  } @else if (demoData().length > 0) {
+    <div class="border border-primary-100/50 rounded-lg max-h-108 grid overflow-auto grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4">
+      @for (result of demoData(); track $index) {
+         
+        <account-result-card [account]="result"></account-result-card>
+      }
+    </div>
+  } @else {
+    <div class="border border-primary-100/50 rounded-lg max-h-108 p-4" > 
+           <div class="flex  h-108 p-4 font-semibold flex-col items-center justify-center w-full">
         <fa-icon [icon]="faFolderOpen" class="text-primary-200 text-5xl"></fa-icon>
         <p class="text-primary-600">No Account found!</p>
          <p class="text-primary-600 text-xs">Please search using Account number or CIF ID</p>
       </div>
-    }
-   
-  
+      </div>
+  }
 </div>

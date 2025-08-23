@@ -5,9 +5,13 @@
       <div  (click)="search(searchInput.value)" class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
          <fa-icon [icon]="faSearch"   class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
       </div>
-      <div class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
-         <fa-icon [icon]="faFilter" class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
-      </div>
+        <app-dropdown [items]="filters" (itemSelected)="onDropdownSelect($event)" #menu>
+         <div dropdown-trigger (click)="menu.toggleDropdown()"
+            class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
+            <fa-icon [icon]="faFilter"
+               class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg "></fa-icon>
+         </div>
+      </app-dropdown>
       <div [routerLink]="NewCIF" class="h-11 hover:border-primary-400  transition-all duration-300 hover:cursor-pointer w-12 border border-primary-200/50 rounded-md flex items-center justify-center">
          <fa-icon [icon]="faPlus" class="text-primary-600 hover:text-primary-300 transition-all duration-300  text-lg " ></fa-icon>
       </div>

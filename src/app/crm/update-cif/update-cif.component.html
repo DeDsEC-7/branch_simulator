@@ -1,7 +1,10 @@
+
+
+  
 <form [formGroup]="cif" class="p-4 flex flex-col gap-6" (ngSubmit)="updateCIF()">
 
   <h2 class="text-lg font-semibold text-primary-500">Update CIF - {{cifId}}</h2>
-
+ 
   <!-- Tabs -->
   <div class="relative flex border-b border-primary-100/30">
     <span class="absolute bottom-0 h-0.5 bg-primary-400 transition-all duration-300"
@@ -85,9 +88,9 @@
           <label class="block text-sm text-gray-500">Gender *</label>
           <select formControlName="gender" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
             <option value="" disabled>Select gender</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+      
           </select>
           @if (cif.get('gender')?.touched && cif.get('gender')?.invalid) {
             <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Gender is required.</div>
@@ -122,10 +125,10 @@
           <label class="block text-sm text-gray-500">Marital Status *</label>
           <select formControlName="maritalStatus" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
             <option value="" disabled>Select</option>
-            <option>Single</option>
-            <option>Married</option>
-            <option>Divorced</option>
-            <option>Widowed</option>
+            <option value="SINGLE">Single</option>
+            <option value="MARRIED">Married</option>
+            <option value="DIVORCED">Divorced</option>
+            <option value="WIDOWED">Widowed</option>
           </select>
           @if (cif.get('maritalStatus')?.touched && cif.get('maritalStatus')?.invalid) {
             <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Marital status is required.</div>
@@ -142,21 +145,33 @@
         </div>
 
         <!-- Fayda ID -->
-        <div>
-          <label class="block text-sm text-gray-500">Fayda ID *</label>
-          <input type="number" formControlName="idNumber" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
-          @if (cif.get('idNumber')?.touched && cif.get('idNumber')?.invalid) {
-            @if (cif.get('idNumber')?.errors?.['required']) {
-              <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Fayda ID is required.</div>
-            }
-            @if (cif.get('idNumber')?.errors?.['pattern']) {
-              <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Fayda ID must contain digits only.</div>
-            }
-            @if (cif.get('idNumber')?.errors?.['minlength']) {
-              <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Fayda ID must be at least 13 digits.</div>
-            }
-          }
-        </div>
+      <div>
+  <label class="block text-sm text-gray-500">Fayda ID *</label>
+  <input type="number" formControlName="idNumber" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+  
+  @if (cif.get('idNumber')?.touched && cif.get('idNumber')?.invalid) {
+    
+    @if (cif.get('idNumber')?.errors?.['required']) {
+      <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">
+        Fayda ID is required.
+      </div>
+    }
+
+    @if (cif.get('idNumber')?.errors?.['pattern']) {
+      <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">
+        Fayda ID must contain digits only.
+      </div>
+    }
+
+    @if (cif.get('idNumber')?.errors?.['minlength'] || cif.get('idNumber')?.errors?.['maxlength']) {
+      <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">
+        Fayda ID must be exactly 12 digits.
+      </div>
+    }
+
+  }
+</div>
+
 
         <!-- Phone -->
         <div>
@@ -194,27 +209,16 @@
     <div class="pt-4 transition-all duration-300">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         
-        <!-- Account Type -->
-        <div>
-          <label class="block text-sm text-gray-500">Account Type *</label>
-          <select formControlName="accountType" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
-            <option value="" disabled>Select</option>
-            <option>Savings</option>
-            <option>Current</option>
-          </select>
-          @if (cif.get('accountType')?.touched && cif.get('accountType')?.invalid) {
-            <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Account type is required.</div>
-          }
-        </div>
+      
 
         <!-- KYC Level -->
         <div>
           <label class="block text-sm text-gray-500">KYC Level *</label>
           <select formControlName="kycLevel" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
             <option value="" disabled>Select</option>
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
           </select>
           @if (cif.get('kycLevel')?.touched && cif.get('kycLevel')?.invalid) {
             <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">KYC level is required.</div>
@@ -226,19 +230,35 @@
           <label class="block text-sm text-gray-500">Risk Category *</label>
           <select formControlName="riskCategory" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
             <option value="" disabled>Select</option>
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
+           <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
           </select>
           @if (cif.get('riskCategory')?.touched && cif.get('riskCategory')?.invalid) {
             <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">Risk category is required.</div>
           }
         </div>
 
+    <div>
+  <label class="block text-sm text-gray-500">Status *</label>
+  <select formControlName="status" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+    <option value="" disabled>Select</option>
+    <option value="ACTIVE">Active</option>
+    <option value="INACTIVE">Saved</option>
+    <option value="CLOSED">Closed</option>
+    <option value="REJECTED">Rejected</option>
+  </select>
+  @if (cif.get('status')?.touched && cif.get('status')?.invalid) {
+    <div class="text-red-500 transition-all duration-300 ease-in-out text-xs mt-1">
+      Status is required.
+    </div>
+  }
+</div>
+
         <!-- Customer Since -->
         <div>
           <label class="block text-sm text-gray-500">Customer Since </label>
-          <input type="date" formControlName="customerSince" class="h-9 px-4 w-full border rounded-md disabled:border-gray-300 border-primary-200/50">
+          <input  type="date" formControlName="customerSince" class="h-9 px-4 w-full border rounded-md disabled:border-gray-300 border-primary-200/50">
           
         </div>
 
@@ -251,11 +271,17 @@
       </div>
     </div>
   }
-
+ @if (loading) {
+    <app-loading-page/>
+ }@else {
+   @if (error()!== null) {
+      <div class="text-red-500 transition-all text-center duration-300 ease-in-out text-sm ">{{error()}}</div>
+    }
+  }
   <!-- Actions -->
-  <div class="flex justify-end gap-3 pt-4">
+  <div class="flex justify-end gap-3 mt-0">
     <button type="button" class="px-4 py-2 rounded-md border border-gray-300 text-gray-600 hover:bg-gray-100" (click)="cancel()">Cancel</button>
-    <button type="submit" class="px-4 py-2 rounded-md bg-primary-500 text-white hover:bg-primary-400">Create CIF</button>
+    <button type="submit" class="px-4 py-2 rounded-md bg-primary-500 text-white hover:bg-primary-400">Update CIF</button>
   </div>
 
 </form>

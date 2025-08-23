@@ -1,21 +1,35 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-
+import { Router } from '@angular/router';
+import { injectDispatch,injectSelector } from '@reduxjs/angular-redux';
+import { setLoading,setCrm,setError} from '../../state/crmSlice';
+import { CrmController } from '../controller/crm.controller';
+import { CURDMessage } from '../../components/dtos/miscellaneous.dto';
+import { CRMRecord } from '../dtos/crm.dtos';
+import { RootState } from '../../state/store';
+import { LoaderComponent } from '../../components/loader/loader.component';
 @Component({
   selector: 'crm-new-cif',
-  standalone: true, // Needed if you're importing modules here directly
-  imports: [ReactiveFormsModule],
+  standalone: true, 
+  imports: [ReactiveFormsModule,LoaderComponent],
   templateUrl: './new-cif.component.html',
-  styleUrls: ['./new-cif.component.css']
+  styleUrls: ['./new-cif.component.css'],
+
 })
 export class NewCIFComponent {
   activeTab: 'demography' | 'financial' = 'demography';
   today: string = new Date().toISOString().split('T')[0];
-  
+  loading = false;
+  public error = injectSelector((state: RootState) => state.crm.error);
+  constructor(
+  private router: Router,
+  private controller: CrmController
+) {}
+  dispatch = injectDispatch();
   cif = new FormGroup({
   firstName: new FormControl('', [
     Validators.required,
-    Validators.pattern(/^[A-Za-z\s]+$/), // only letters and spaces
+    Validators.pattern(/^[A-Za-z\s]+$/), 
     Validators.minLength(2),
     Validators.maxLength(50)
   ]),
@@ -62,30 +76,48 @@ export class NewCIFComponent {
   email: new FormControl('', [
     Validators.email
   ]),
-  accountType: new FormControl('', [
-    Validators.required
-  ]),
   kycLevel: new FormControl('', [
     Validators.required
   ]),
   riskCategory: new FormControl('', [
     Validators.required
   ]),
-  customerSince: new FormControl({ value: this.today, disabled: true }),
+  customerSince: new FormControl({ value: this.today , disabled: true }),
   remarks: new FormControl('')
-});
+  });
 
   createCIF() {
-    if (this.cif.valid) {
-      console.log('CIF Data:', this.cif.value);
-      // Call your service to save CIF
+    this.dispatch(setLoading(true));
+      this.cif.markAllAsTouched();
+     if (this.cif.valid) {
+      this.controller.create(this.cif.value as CRMRecord).subscribe({
+        next: (data: CURDMessage) => {
+          if(data.status === 201){
+            
+            setTimeout(()=>{
+          this.loading = false;
+          this.cif.reset();
+          this.router.navigate(['/crm']);
+           this.dispatch(setError(null));
+          },3000)
+           
+          }
+        },
+        error: (err: any) => {
+          setTimeout(()=>{
+          this.loading = false;
+            this.dispatch(setError(err.error.message));
+           },3000)
+        }
+      });
+  
+      this.dispatch(setCrm([]));
     } else {
       console.log('Form is invalid');
     }
+   
   }
-
   cancel() {
     this.cif.reset();
-    // Optionally navigate back
   }
 }

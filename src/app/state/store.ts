@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 import crmReducer from "./crmSlice";
 import accountReducer from "./accountSlice"
+import transactionReducer from "./transactionSlice";
 const store = configureStore({
   reducer: {
     crm: crmReducer,
-    account:accountReducer
+    account:accountReducer,
+    transaction:transactionReducer
   },
 });
 

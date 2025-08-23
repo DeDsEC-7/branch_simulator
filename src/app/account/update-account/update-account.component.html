@@ -24,8 +24,8 @@
       <label class="block text-sm text-gray-500">Account Type *</label>
       <select formControlName="accountType" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
         <option value="" disabled>Select</option>
-        <option>Savings</option>
-        <option>Current</option>
+        <option value="SAVINGS">Savings</option>
+        <option value="CURRENT">Current</option>
       </select>
       @if (account.get('accountType')?.touched && account.get('accountType')?.invalid) {
         <div class="text-red-500 text-xs mt-1">Account type is required.</div>
@@ -37,10 +37,10 @@
       <label class="block text-sm text-gray-500">Currency *</label>
       <select formControlName="currency" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
         <option value="" disabled>Select</option>
-        <option>ETB</option>
-        <option>USD</option>
-        <option>EUR</option>
-        <option>GBP</option>
+        <option value="ETB">ETB</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="GBP">GBP</option>
       </select>
       @if (account.get('currency')?.touched && account.get('currency')?.invalid) {
         <div class="text-red-500 text-xs mt-1">Currency is required.</div>
@@ -52,9 +52,9 @@
       <label class="block text-sm text-gray-500">KYC Level *</label>
       <select formControlName="kycLevel" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
         <option value="" disabled>Select</option>
-        <option>Low</option>
-        <option>Medium</option>
-        <option>High</option>
+        <option value="LOW">Low</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="HIGH">High</option>
       </select>
       @if (account.get('kycLevel')?.touched && account.get('kycLevel')?.invalid) {
         <div class="text-red-500 text-xs mt-1">KYC level is required.</div>
@@ -66,9 +66,9 @@
       <label class="block text-sm text-gray-500">Risk Category *</label>
       <select formControlName="riskCategory" class="h-9 px-4 w-full border rounded-md border-primary-200/50">
         <option value="" disabled>Select</option>
-        <option>Low</option>
-        <option>Medium</option>
-        <option>High</option>
+         <option value="LOW">Low</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="HIGH">High</option>
       </select>
       @if (account.get('riskCategory')?.touched && account.get('riskCategory')?.invalid) {
         <div class="text-red-500 text-xs mt-1">Risk category is required.</div>
@@ -77,8 +77,8 @@
 
     <!-- Balance -->
     <div>
-      <label class="block text-sm text-gray-500">Initial Balance *</label>
-      <input type="number" formControlName="balance" class="h-9 px-4 w-full border  rounded-md border-primary-200/50">
+      <label class="block text-sm text-gray-500">Balance *</label>
+      <input type="number" formControlName="balance" class="h-9 px-4 w-full border disabled:border-gray-300  rounded-md border-primary-200/50">
       @if (account.get('balance')?.touched && account.get('balance')?.invalid) {
         @if (account.get('balance')?.errors?.['required']) {
           <div class="text-red-500 text-xs mt-1">Balance is required.</div>
@@ -94,10 +94,10 @@
       <label class="block text-sm text-gray-500">Status *</label>
       <select formControlName="status" class="h-9 px-4 w-full border disabled:border-gray-300 rounded-md border-primary-200/50">
         <option value="" disabled>Select</option>
-        <option>Active</option>
-        <option>Dormant</option>
-        <option>Closed</option>
-        <option>Blocked</option>
+        <option value="ACTIVE">Active</option>
+        <option value="DORMANT">Dormant</option>
+        <option value="CLOSED">Closed</option>
+        <option value="BLOCKED">Blocked</option>
       </select>
      
     </div>
@@ -118,11 +118,17 @@
     </div>
 
   </div>
-
+@if (loading) {
+    <app-loading-page/>
+ }@else {
+   @if (error()!== null) {
+      <div class="text-red-500 transition-all text-center duration-300 ease-in-out text-sm ">{{error()}}</div>
+    }
+  }
   <!-- Actions -->
   <div class="flex justify-end gap-3 pt-4">
     <button type="button" class="px-4 py-2 rounded-md border border-gray-300 text-gray-600 hover:bg-gray-100" (click)="cancel()">Cancel</button>
-    <button type="submit" class="px-4 py-2 rounded-md bg-primary-500 text-white hover:bg-primary-400">Open Account</button>
+    <button type="submit" class="px-4 py-2 rounded-md bg-primary-500 text-white hover:bg-primary-400">Update Account</button>
   </div>
 
 </form>

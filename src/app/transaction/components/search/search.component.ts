@@ -1,10 +1,10 @@
 
 import { Component } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faSearch,faFilter,faPlus,faCircleDown, faCircleUp, faArrowRightArrowLeft} from '@fortawesome/free-solid-svg-icons';
+import { faSearch,faPlus,faCircleDown, faCircleUp, faArrowRightArrowLeft} from '@fortawesome/free-solid-svg-icons';
 import { RouterLink } from '@angular/router';
 import { injectDispatch,injectSelector } from '@reduxjs/angular-redux';
-import { searchAccount,setLoading } from '../../../state/accountSlice';
+import { getTransactions,setLoading } from '../../../state/transactionSlice';
 import { RootState } from '../../../state/store';
 @Component({
   selector: 'transaction-search',
@@ -14,7 +14,6 @@ import { RootState } from '../../../state/store';
 })
 export class SearchComponent {
   faSearch = faSearch;
-  faFilter = faFilter;
   faPlus = faPlus;
   faCircleDown =faCircleDown
   faCircleUp =faCircleUp
@@ -22,14 +21,15 @@ export class SearchComponent {
   transfer = "transfer";
   deposit = "deposit";
   withdraw = "withdraw";
-  searchAccount = searchAccount;
+  getTransactions = getTransactions;
   setLoading =setLoading;
   dispatch = injectDispatch();
-  public demoData = injectSelector((state: RootState) => state.account.list);
-  public loading = injectSelector((state: RootState) => state.account.loading);
-
+  public demoData = injectSelector((state: RootState) => state.transaction.list);
+  public loading = injectSelector((state: RootState) => state.transaction.loading);
+  //102200000002
   search (keyword:string) {
-     this.dispatch(searchAccount(keyword));
+    const accountNumber = +keyword; 
+     this.dispatch(getTransactions(accountNumber));
      setTimeout(() => {
       this.dispatch(setLoading());
       }, 1000);

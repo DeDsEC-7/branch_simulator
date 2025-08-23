@@ -16,10 +16,6 @@ export class ResultsComponent {
   public isLoading = injectSelector((state: RootState) => state.account.loading);
   loading = true;
   faFolderOpen = faFolderOpen;
-  loop = [
-    1,1,1,1,1,1,1,1
-  ]
-  ngOnInit(){
-     console.log(this.demoData().length);
-  }
+  loop = Array(8).fill(0);
+  
 }

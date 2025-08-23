@@ -6,8 +6,9 @@ export type TransactionType = 'Deposit' | 'Withdrawal' | 'Transfer';
 
 // Full Transaction DTO (response)
 export interface TransactionRecord {
-  transactionId: number;      // unique transaction identifier
-  accountNumber: number;      // linked account
+  transactionId: string;      // unique transaction identifier
+  debitAccountNumber: number;
+  creditAccountNumber: number;      // linked account
   type: TransactionType;      // deposit, withdrawal, etc.
   amount: number;             // transaction amount
   currency: Currency;         // currency of transaction
@@ -19,7 +20,7 @@ export interface TransactionRecord {
 
 // Lite Transaction DTO (for lists / dropdowns)
 export interface TransactionLiteRecord {
-  transactionId: number;
+  transactionId: string;
   type: TransactionType;
   amount: number;
   currency: Currency;
@@ -28,7 +29,8 @@ export interface TransactionLiteRecord {
 
 // DTO for creating a new transaction
 export interface CreateTransactionDto {
-  accountNumber: number;
+  debitAccountNumber: number;
+  creditAccountNumber: number;  
   type: TransactionType;
   amount: number;
   currency: Currency;
@@ -37,6 +39,6 @@ export interface CreateTransactionDto {
 
 // DTO for updating an existing transaction
 export interface UpdateTransactionDto extends Partial<CreateTransactionDto> {
-  transactionId: number;
+  transactionId: string;
   status?: 'Pending' | 'Completed' | 'Failed' | 'Cancelled';
 }
