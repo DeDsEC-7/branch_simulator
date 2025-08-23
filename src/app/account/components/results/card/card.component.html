@@ -18,12 +18,19 @@
         <p class="text-gray-500 ">Customer Since: {{account.customerSince}}</p>
     </div>
   <span class="self-end pr-1 flex gap-5 text-sm">
-    @if (account.status !== 'Closed') {
+    @if (account.status !== 'CLOSED') {
        <fa-icon [routerLink]="accId" [icon]="faEye" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
-      <fa-icon [routerLink]="UpdateAccount"  [icon]="faEdit" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
-      <fa-icon  [icon]="faTrash" class="text-primary-600 hover:cursor-pointer hover:text-red-500 transition-all duration-300" ></fa-icon>
-
+        <fa-icon [routerLink]="UpdateAccount"  [icon]="faEdit" class="text-primary-600 hover:cursor-pointer hover:text-primary-300 transition-all duration-300" ></fa-icon>
+       <fa-icon  (click)="openDeleteModal()"  [icon]="faTrash" class="text-primary-600 hover:cursor-pointer hover:text-red-500 transition-all duration-300" ></fa-icon>
     }
      
   </span>
 </div>
+<!-- @if (showDeleteModal) {
+<app-delete 
+  [title]="'Delete CIF'"
+  [message]="'Are you sure you want to delete account :' + account?.accountNumber + '?'"
+  (cancel)="closeDeleteModal()" 
+  (confirm)="confirmDelete()">
+</app-delete>
+} -->

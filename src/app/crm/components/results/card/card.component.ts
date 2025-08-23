@@ -37,9 +37,8 @@ export class CardComponent {
 
  
   confirmDelete() {
-    console.log("Deleting CIF:", this.cif.id);
-    
     this.closeDeleteModal();
+    
   }
 
 }

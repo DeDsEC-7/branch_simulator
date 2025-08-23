@@ -29,7 +29,7 @@
 @if (showDeleteModal) {
   <app-delete 
   [title]="'Delete CIF'"
-  [message]="'Are you sure you want to delete CIF:' + cif?.id + '?'"
+  [message]="'Are you sure you want to delete CIF :' + cif?.id + '? All accounts associated with this cif will be deleted!'"
   (cancel)="closeDeleteModal()" 
   (confirm)="confirmDelete()">
 </app-delete>

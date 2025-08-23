@@ -32,3 +32,8 @@ export interface CreateAccountDto {
   currency: Currency;
   remarks?: string;
 }
+export interface AccountCheckRecord {
+  firstName: string;
+  middleName: string;
+  lastName: string;
+}

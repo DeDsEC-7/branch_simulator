@@ -4,8 +4,10 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faSearch,faPlus,faCircleDown, faCircleUp, faArrowRightArrowLeft} from '@fortawesome/free-solid-svg-icons';
 import { RouterLink } from '@angular/router';
 import { injectDispatch,injectSelector } from '@reduxjs/angular-redux';
-import { getTransactions,setLoading } from '../../../state/transactionSlice';
+import { setLoading, setTransaction } from '../../../state/transactionSlice';
 import { RootState } from '../../../state/store';
+import { TransactionController } from '../../controller/transaction.controller';
+import { TransactionRecord } from '../../dtos/transaction.dtos';
 @Component({
   selector: 'transaction-search',
   imports: [FontAwesomeModule,RouterLink],
@@ -21,18 +23,29 @@ export class SearchComponent {
   transfer = "transfer";
   deposit = "deposit";
   withdraw = "withdraw";
-  getTransactions = getTransactions;
+
   setLoading =setLoading;
   dispatch = injectDispatch();
   public demoData = injectSelector((state: RootState) => state.transaction.list);
   public loading = injectSelector((state: RootState) => state.transaction.loading);
-  //102200000002
-  search (keyword:string) {
-    const accountNumber = +keyword; 
-     this.dispatch(getTransactions(accountNumber));
-     setTimeout(() => {
-      this.dispatch(setLoading());
-      }, 1000);
+  constructor(private controller:TransactionController) {}
       
+    search(keyword: string) {
+    this.dispatch(setLoading(true)); 
+  
+    this.controller.getByAccount(Number(keyword))
+      .subscribe({
+        next: (data: TransactionRecord[]) => {
+           setTimeout(() => {
+         this.dispatch(setTransaction(data)); 
+         console.log(data)
+        }, 1000);
+         
+        },
+        error: (err:any) => {
+          console.error('Error loading records', err);
+          this.dispatch(setTransaction([]));
+        }
+      });
   }
 }

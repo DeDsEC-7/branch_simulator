@@ -3,9 +3,10 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faEye,faEdit,faTrash} from '@fortawesome/free-solid-svg-icons';
 import { RouterLink } from '@angular/router';
 import { AccountLiteRecord } from '../../../dtos/account.dtos';
+import { DeleteComponent } from '../../../../components/modals/delete/delete.component';
 @Component({
   selector: 'account-result-card',
-  imports: [FontAwesomeModule,RouterLink],
+  imports: [FontAwesomeModule,RouterLink,DeleteComponent],
   templateUrl: './card.component.html',
   styleUrl: './card.component.css'
 })
@@ -14,7 +15,7 @@ export class CardComponent {
 
   UpdateAccount!: string; 
   accId!: string;
-
+  showDeleteModal = false;
   ngOnInit() {
     if (this.account && this.account.accountNumber) {
       this.UpdateAccount = `update/${this.account.accountNumber}`;
@@ -24,5 +25,17 @@ export class CardComponent {
   faEye = faEye;
   faEdit = faEdit;
   faTrash = faTrash;
+  openDeleteModal() {
+    this.showDeleteModal = true;
+  }
+
+  closeDeleteModal() {
+    this.showDeleteModal = false;
+  }
+
+ 
+  confirmDelete() {
+    this.closeDeleteModal();
+  }
 
 }

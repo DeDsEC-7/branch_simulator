@@ -1,1 +1,74 @@
-<p>withdraw works!</p>
+<form [formGroup]="withdrawForm" class="p-4 flex flex-col gap-6" (ngSubmit)="submit()">
+
+  <h2 class="text-lg font-semibold text-primary-500">Withdraw Funds</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+    <!-- Account Number -->
+    <div>
+      <label class="block text-sm text-gray-500">Account Number *</label>
+      <input type="number" formControlName="accountNumber"
+             class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+        @if (withdrawForm.get('accountNumber')?.touched && withdrawForm.get('accountNumber')?.invalid) {
+            @if (withdrawForm.get('accountNumber')?.errors?.['pattern']) {
+            <div class="text-red-500 text-xs mt-1">Account number should be 13 digits.</div>
+            }@else {
+                  <div class="text-red-500 text-xs mt-1">Valid account number is required.</div>
+            }
+        }
+      
+      @if (fullName) {
+         <div class="text-primary-500 mt-1 text-xs">
+          {{ fullName }}
+         </div>
+      }
+    </div>
+
+    <!-- Amount -->
+    <div>
+      <label class="block text-sm text-gray-500">Amount *</label>
+      <input type="number" formControlName="amount"
+             class="h-9 px-4 w-full border rounded-md border-primary-200/50">
+      @if (withdrawForm.get('amount')?.touched && withdrawForm.get('amount')?.invalid) {
+        @if (withdrawForm.get('amount')?.errors?.['required']) {
+          <div class="text-red-500 text-xs mt-1">Amount is required.</div>
+        }
+        @if (withdrawForm.get('amount')?.errors?.['min']) {
+          <div class="text-red-500 text-xs mt-1">Amount must be greater than 0.</div>
+        }
+      }
+    </div>
+
+    <!-- Remarks -->
+    <div class="md:col-span-2">
+      <label class="block text-sm text-gray-500">Remarks / Notes</label>
+      <textarea formControlName="remarks" rows="2"
+                class="px-4 py-2 w-full border rounded-md border-primary-200/50"></textarea>
+    </div>
+
+  </div>
+
+   @if (loading) {
+    <app-loading-page/>
+  } @else {
+    @if (error()!== null) {
+      <div class="text-red-500 transition-all text-center duration-300 ease-in-out text-sm">
+        {{error()}}
+      </div>
+    }
+    @if (success()!== null) {
+      <div class="text-green-500 transition-all text-center duration-300 ease-in-out text-sm">
+        {{success()}}
+      </div>
+    }
+  }
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3 pt-4">
+    <button type="button"
+            class="px-4 py-2 rounded-md border border-gray-300 text-gray-600 hover:bg-gray-100"
+            (click)="cancel()">Cancel</button>
+    <button type="submit"
+            class="px-4 py-2 rounded-md bg-primary-500 text-white hover:bg-primary-400">Withdraw</button>
+  </div>
+</form>

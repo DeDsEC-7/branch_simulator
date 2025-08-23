@@ -1,44 +1,34 @@
-// Allowed currencies
-export type Currency = 'ETB' | 'USD' | 'EUR' | 'GBP' | 'AED';
 
-// Transaction types
-export type TransactionType = 'Deposit' | 'Withdrawal' | 'Transfer';
+export type TransactionType = 'DEPOSIT' | 'WITHDRAW' | 'TRANSFER';
 
-// Full Transaction DTO (response)
-export interface TransactionRecord {
-  transactionId: string;      // unique transaction identifier
-  debitAccountNumber: number;
-  creditAccountNumber: number;      // linked account
-  type: TransactionType;      // deposit, withdrawal, etc.
-  amount: number;             // transaction amount
-  currency: Currency;         // currency of transaction
-  reference?: string;         // optional reference or note
-  status: 'Pending' | 'Completed' | 'Failed' | 'Cancelled';
-  transactionDate: string;    // ISO date string
-  createdBy?: string;         // optional user initiating transaction
+
+export interface TransactionRecord {     
+  referenceNumber: string;          
+  accountNumber: number;            
+  currency: 'USD' | 'EUR' | 'ETB' | 'GBP'; 
+  targetAccountNumber?: number;     
+  
+  transactionType: 'DEPOSIT' | 'WITHDRAW' | 'TRANSFER'; // Transaction type
+  amount: number;                   
+  transactionDate: string;          
+  remarks?: string;                 
 }
 
-// Lite Transaction DTO (for lists / dropdowns)
+
+// Minimal transaction view (for listings)
 export interface TransactionLiteRecord {
-  transactionId: string;
+  id: number;
   type: TransactionType;
   amount: number;
-  currency: Currency;
-  status: 'Pending' | 'Completed' | 'Failed' | 'Cancelled';
+  timestamp: string;
+  referenceNumber: string;
 }
 
-// DTO for creating a new transaction
+// DTO for creating a new transaction (request)
 export interface CreateTransactionDto {
-  debitAccountNumber: number;
-  creditAccountNumber: number;  
+  accountNumber: number;         // source account
+  targetAccountNumber?: number;  // required if TRANSFER
   type: TransactionType;
   amount: number;
-  currency: Currency;
-  reference?: string;
-}
-
-// DTO for updating an existing transaction
-export interface UpdateTransactionDto extends Partial<CreateTransactionDto> {
-  transactionId: string;
-  status?: 'Pending' | 'Completed' | 'Failed' | 'Cancelled';
+  remarks?: string;
 }

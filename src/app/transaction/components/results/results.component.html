@@ -12,13 +12,13 @@
             <table class="min-w-full divide-y divide-primary-100">
           <thead class="bg-primary-50">
             <tr>
-              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Transaction ID</th>
-              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Account Number</th>
+             <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Reference</th>
+              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">From</th>
+              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">To</th>
               <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Type</th>
               <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Amount</th>
-              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Currency</th>
-              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Reference</th>
-              <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Status</th>
+          <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Remarks</th>
+
               <th class="px-4 py-2 text-left text-xs font-bold text-primary-600 uppercase">Date</th>
             </tr>
           </thead>
@@ -26,15 +26,12 @@
           <tbody class="bg-white divide-y divide-primary-100">
             @for (result of demoData(); track $index) {
                  <tr>
-      <td class="px-4 py-2 text-sm text-primary-700">{{ result.transactionId }}</td>
-      <td class="px-4 py-2 text-sm text-primary-700">{{ result.debitAccountNumber }}</td>
-      <td class="px-4 py-2 text-sm text-primary-700">{{ result.type }}</td>
-      <td class="px-4 py-2 text-sm text-primary-700">{{ result.amount }}</td>
-      <td class="px-4 py-2 text-sm text-primary-700">{{ result.currency }}</td>
-      <td class="px-4 py-2 text-sm text-primary-700">{{ result.reference }}</td>
-      <td class="px-4 py-2 text-sm">
-        <span class="font-semibold">{{ result.status }}</span>
-      </td>
+      <td class="px-4 py-2 text-sm text-primary-700">{{ result.referenceNumber }}</td>
+      <td class="px-4 py-2 text-sm text-primary-700">{{ result.accountNumber }}</td>
+          <td class="px-4 py-2 text-sm text-primary-700">{{ result.targetAccountNumber }}</td>
+      <td class="px-4 py-2 text-sm text-primary-700">{{ result.transactionType }}</td>
+      <td class="px-4 py-2 text-sm text-primary-700">{{ result.amount + " " + result.currency}}</td>
+  <td class="px-4 py-2 text-sm text-primary-700">{{ result.remarks}}</td>
       <td class="px-4 py-2 text-sm text-primary-700">{{ result.transactionDate}}</td>
     </tr>
             }
